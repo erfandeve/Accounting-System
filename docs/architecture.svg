@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="700" viewBox="0 0 1040 700" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d4af37"/>
+      <stop offset="50%" stop-color="#f3d27a"/>
+      <stop offset="100%" stop-color="#c9a227"/>
+    </linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a0a0c"/>
+      <stop offset="100%" stop-color="#121018"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8c7a3f"/>
+    </marker>
+  </defs>
+
+  <rect width="1040" height="700" rx="14" fill="url(#bg)"/>
+
+  <!-- title -->
+  <text x="32" y="46" fill="url(#gold)" font-size="22" font-weight="700">Handels- und Buchhaltungssystem für Goldgeschäfte</text>
+  <text x="32" y="70" fill="#7d7768" font-size="13">React 19 SPA · modulare Laravel-13-API · MySQL 9 — RTL, persischsprachig, konsequent doppelte Buchführung</text>
+
+  <!-- ░░ Browser layer ░░ -->
+  <rect x="32" y="96" width="976" height="196" rx="12" fill="#101016" stroke="#2a2620"/>
+  <text x="52" y="124" fill="#f3d27a" font-size="13" font-weight="700" letter-spacing="1.5">BROWSER — React 19 + Vite 6 + Tailwind v4 (RTL)</text>
+
+  <rect x="52" y="140" width="214" height="60" rx="9" fill="#16161d" stroke="#3a3425"/>
+  <text x="68" y="163" fill="#e8e4dc" font-size="13" font-weight="600">Seiten (26)</text>
+  <text x="68" y="182" fill="#857f70" font-size="11">Dashboard · Markt · Anleger ·</text>
+  <text x="68" y="195" fill="#857f70" font-size="11">Werkstatt · Labor · Berichte · Audit</text>
+
+  <rect x="282" y="140" width="214" height="60" rx="9" fill="#16161d" stroke="#3a3425"/>
+  <text x="298" y="163" fill="#e8e4dc" font-size="13" font-weight="600">Komponenten (27)</text>
+  <text x="298" y="182" fill="#857f70" font-size="11">ContactCard · TransactionModal ·</text>
+  <text x="298" y="195" fill="#857f70" font-size="11">SettleModal · InvestmentPanel</text>
+
+  <rect x="512" y="140" width="214" height="60" rx="9" fill="#16161d" stroke="#6b5a1f"/>
+  <text x="528" y="163" fill="#f3d27a" font-size="13" font-weight="600">domain/ — reine Fachlogik</text>
+  <text x="528" y="182" fill="#857f70" font-size="11">Preisbildung · Konto · Verrechnung ·</text>
+  <text x="528" y="195" fill="#857f70" font-size="11">Anlageertrag · Bestand</text>
+
+  <rect x="742" y="140" width="246" height="60" rx="9" fill="#16161d" stroke="#3a3425"/>
+  <text x="758" y="163" fill="#e8e4dc" font-size="13" font-weight="600">Store — useDB()</text>
+  <text x="758" y="182" fill="#857f70" font-size="11">useSyncExternalStore · ETag cache ·</text>
+  <text x="758" y="195" fill="#857f70" font-size="11">optimistische Writes · Server-Pagination</text>
+
+  <!-- api facade -->
+  <rect x="52" y="214" width="936" height="70" rx="9" fill="#13121a" stroke="#6b5a1f"/>
+  <text x="68" y="234" fill="#f3d27a" font-size="13" font-weight="600">api/index.js — eine Fassade, zwei Implementierungen</text>
+  <text x="68" y="253" fill="#857f70" font-size="11.5">VITE_API_BASE gesetzt → <tspan fill="#c9b885">api/rest.js</tspan> spricht mit Laravel   ·   VITE_API_BASE=local → <tspan fill="#c9b885">api/local.js</tspan> betreibt die App vollständig im localStorage.</text>
+  <text x="68" y="271" fill="#857f70" font-size="11.5">Die Oberfläche kennt den Unterschied nicht — so läuft die Offline-Demo ohne jeden Server.</text>
+
+  <!-- arrow down -->
+  <line x1="520" y1="292" x2="520" y2="330" stroke="#8c7a3f" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="534" y="316" fill="#857f70" font-size="11.5">HTTPS · Bearer-Token (Sanctum) · gzip · ETag → 304</text>
+
+  <!-- ░░ API layer ░░ -->
+  <rect x="32" y="336" width="976" height="244" rx="12" fill="#101016" stroke="#2a2620"/>
+  <text x="52" y="364" fill="#f3d27a" font-size="13" font-weight="700" letter-spacing="1.5">API — Laravel 13 / PHP 8.3+ · 17 eigenständige Module</text>
+
+  <!-- pipeline -->
+  <rect x="52" y="380" width="936" height="46" rx="9" fill="#16161d" stroke="#3a3425"/>
+  <text x="68" y="409" fill="#c9b885" font-size="12.5">routes.php  →  FormRequest (Validierung)  →  Controller (schlank)  →  <tspan fill="#f3d27a" font-weight="600">Service (alle Geldregeln)</tspan>  →  Eloquent-Model  →  Audit-Protokoll</text>
+
+  <!-- modules grid -->
+  <g font-size="11.5">
+    <rect x="52" y="438" width="148" height="44" rx="8" fill="#16161d" stroke="#3a3425"/>
+    <text x="64" y="458" fill="#e8e4dc" font-weight="600">Handel</text><text x="64" y="474" fill="#857f70">Rechnungen · Preise</text>
+
+    <rect x="210" y="438" width="148" height="44" rx="8" fill="#16161d" stroke="#3a3425"/>
+    <text x="222" y="458" fill="#e8e4dc" font-weight="600">Verrechnung</text><text x="222" y="474" fill="#857f70">Zahlungen · Hawala</text>
+
+    <rect x="368" y="438" width="148" height="44" rx="8" fill="#16161d" stroke="#6b5a1f"/>
+    <text x="380" y="458" fill="#f3d27a" font-weight="600">Anlagen</text><text x="380" y="474" fill="#857f70">Kapital · Ertrag</text>
+
+    <rect x="526" y="438" width="148" height="44" rx="8" fill="#16161d" stroke="#3a3425"/>
+    <text x="538" y="458" fill="#e8e4dc" font-weight="600">Bank</text><text x="538" y="474" fill="#857f70">Konten · POS</text>
+
+    <rect x="684" y="438" width="148" height="44" rx="8" fill="#16161d" stroke="#3a3425"/>
+    <text x="696" y="458" fill="#e8e4dc" font-weight="600">Werkstatt</text><text x="696" y="474" fill="#857f70">Reparatur in 4 Stufen</text>
+
+    <rect x="842" y="438" width="146" height="44" rx="8" fill="#16161d" stroke="#3a3425"/>
+    <text x="854" y="458" fill="#e8e4dc" font-weight="600">Labor</text><text x="854" y="474" fill="#857f70">Schmelzen &amp; Prüfen</text>
+
+    <rect x="52" y="492" width="148" height="44" rx="8" fill="#16161d" stroke="#3a3425"/>
+    <text x="64" y="512" fill="#e8e4dc" font-weight="600">Bestand</text><text x="64" y="528" fill="#857f70">Live-Bestand</text>
+
+    <rect x="210" y="492" width="148" height="44" rx="8" fill="#16161d" stroke="#3a3425"/>
+    <text x="222" y="512" fill="#e8e4dc" font-weight="600">Kontakte</text><text x="222" y="528" fill="#857f70">Kunden · Händler</text>
+
+    <rect x="368" y="492" width="148" height="44" rx="8" fill="#16161d" stroke="#3a3425"/>
+    <text x="380" y="512" fill="#e8e4dc" font-weight="600">Katalog</text><text x="380" y="528" fill="#857f70">Produkte · Basistypen</text>
+
+    <rect x="526" y="492" width="148" height="44" rx="8" fill="#16161d" stroke="#3a3425"/>
+    <text x="538" y="512" fill="#e8e4dc" font-weight="600">Berichte</text><text x="538" y="528" fill="#857f70">GuV · je Produkt</text>
+
+    <rect x="684" y="492" width="148" height="44" rx="8" fill="#16161d" stroke="#3a3425"/>
+    <text x="696" y="512" fill="#e8e4dc" font-weight="600">Audit</text><text x="696" y="528" fill="#857f70">wer was geändert hat</text>
+
+    <rect x="842" y="492" width="146" height="44" rx="8" fill="#16161d" stroke="#3a3425"/>
+    <text x="854" y="512" fill="#e8e4dc" font-weight="600">Identität</text><text x="854" y="528" fill="#857f70">Sanctum · Rollen</text>
+  </g>
+
+  <rect x="52" y="546" width="936" height="20" rx="6" fill="#13121a" stroke="#2a2620"/>
+  <text x="68" y="560" fill="#857f70" font-size="11">Außerdem: Ausgaben · Jobs · Media (signierte Anhänge) · Assistant · Shared (ListQuery, ConditionalGet, CompressJsonResponse)</text>
+
+  <!-- arrows to storage -->
+  <line x1="340" y1="580" x2="340" y2="614" stroke="#8c7a3f" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="700" y1="580" x2="700" y2="614" stroke="#8c7a3f" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- ░░ Storage ░░ -->
+  <rect x="32" y="620" width="488" height="58" rx="10" fill="#101016" stroke="#3a3425"/>
+  <text x="52" y="644" fill="#f3d27a" font-size="13" font-weight="700">MySQL 9 · utf8mb4</text>
+  <text x="52" y="664" fill="#857f70" font-size="11.5">33 Migrationen · unveränderliche Archivzeilen · Jalali-fähige Datumsspalten</text>
+
+  <rect x="536" y="620" width="472" height="58" rx="10" fill="#101016" stroke="#3a3425"/>
+  <text x="556" y="644" fill="#f3d27a" font-size="13" font-weight="700">Scheduler</text>
+  <text x="556" y="664" fill="#857f70" font-size="11.5">investments:accrue — täglich 03:00, Jalali-Monatsgrenzen</text>
+</svg>

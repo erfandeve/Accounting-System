@@ -1,0 +1,30 @@
+# وابستگی‌ها
+node_modules
+
+# خروجی بیلد (با npm run build ساخته می‌شود — نباید کامیت شود)
+dist
+dist-ssr
+*.local
+
+# توجه: ریپو پرایوت است و .env عمداً کامیت می‌شود (فقط آدرس API است، نه رمز).
+.env.local
+.env.*.local
+
+# لاگ‌ها
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ادیتور و سیستم‌عامل
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

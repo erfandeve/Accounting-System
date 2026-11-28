@@ -1,0 +1,30 @@
+# secrets and local config — never commit
+.env
+.env.*
+!.env.example
+!backend/.env.example
+!frontend/.env.example
+!frontend/.env.demo
+
+# dependencies and build output
+node_modules/
+vendor/
+dist/
+backend/storage/*.key
+backend/storage/logs/*.log
+backend/storage/framework/cache/data/*
+backend/storage/framework/sessions/*
+backend/storage/framework/views/*
+backend/public/storage
+backend/public/hot
+
+# archives and dumps
+*.zip
+*.sql
+*.sql.gz
+*.tar.gz
+
+# system
+.DS_Store
+.idea/
+.vscode/

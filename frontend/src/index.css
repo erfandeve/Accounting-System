@@ -1,0 +1,162 @@
+@import 'tailwindcss';
+
+/* Vazirmatn (fallback به Tahoma اگر آفلاین بود) */
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: 'Vazirmatn', Tahoma, system-ui, sans-serif;
+
+  /* پس‌زمینه‌های مشکی/زغالی */
+  --color-ink-950: #08080a;
+  --color-ink-900: #0c0c0f;
+  --color-ink-850: #121216;
+  --color-ink-800: #17171d;
+  --color-ink-700: #20202a;
+  --color-ink-600: #2a2a36;
+  --color-ink-500: #3a3a48;
+
+  /* طلایی نئونی */
+  --color-gold-50: #fdf6e3;
+  --color-gold-100: #f9e9c0;
+  --color-gold-200: #f2d894;
+  --color-gold-300: #ecc766;
+  --color-gold-400: #e8b923;
+  --color-gold-500: #d4a017;
+  --color-gold-600: #ad7f0f;
+
+  /* وضعیت‌ها */
+  --color-pos: #34d399;   /* سبز - حساب مثبت */
+  --color-neg: #f87171;   /* قرمز - حساب منفی */
+  --color-warn: #fbbf24;  /* کهربایی - تذکر، نه خطا (مثلِ هم‌نامی) */
+  --color-info: #60a5fa;
+
+  --color-muted: #8a8a99;
+  --color-line: #26262f;
+
+  --radius-xl2: 1.15rem;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background:
+    radial-gradient(1100px 600px at 100% -5%, rgba(232, 185, 35, 0.07), transparent 55%),
+    radial-gradient(900px 500px at -5% 105%, rgba(232, 185, 35, 0.05), transparent 55%),
+    var(--color-ink-950);
+  color: #ececf1;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* اعداد فارسی به‌صورت پیش‌فرض tabular برای هم‌ترازی */
+.nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* اسکرول‌بار نازک تیره */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-ink-600);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-ink-500);
+}
+
+/* گرادیان متنی طلایی */
+.text-gold-gradient {
+  background: linear-gradient(120deg, var(--color-gold-200), var(--color-gold-400) 55%, var(--color-gold-600));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* درخشش طلایی برای دکمه‌ها/کارت‌های مهم */
+.glow-gold {
+  box-shadow:
+    0 0 0 1px rgba(232, 185, 35, 0.25),
+    0 8px 30px -10px rgba(232, 185, 35, 0.35);
+}
+
+/* کارت شیشه‌ای پایه */
+.card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.028), rgba(255, 255, 255, 0.01));
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-xl2);
+}
+
+/* انیمیشن اسپینر */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── انیمیشن‌های ورود (CSS خالص) ──
+   عمداً از AnimatePresence برای لایه‌های تمام‌صفحه استفاده نمی‌کنیم:
+   اگر unmount انجام نشود، یک backdrop نامرئی تمام کلیک‌های صفحه را می‌گیرد. */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(24px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+@keyframes expandDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.anim-fade { animation: fadeIn 0.2s ease-out; }
+.anim-slide-up { animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+.anim-slide-in-right { animation: slideInRight 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+.anim-expand { animation: expandDown 0.2s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-fade, .anim-slide-up, .anim-slide-in-right, .anim-expand { animation: none; }
+}
+
+/* نوار پیمایش نرم روی موبایل */
+@media (max-width: 768px) {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+}

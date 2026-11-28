@@ -1,0 +1,10 @@
+# Keep the language bar honest: count the application code, not the
+# framework's stock scaffolding or the documentation assets.
+docs/**            linguist-documentation
+backend/resources/views/**  linguist-vendored
+backend/public/**  linguist-vendored
+*.svg              linguist-documentation
+
+# Binary assets
+*.jpg binary
+*.png binary
